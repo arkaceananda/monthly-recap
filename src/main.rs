@@ -20,9 +20,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let stats = analyzer::calculate(&this_month);
 
     let svg = output::generate_svg(&stats);
-    fs::write("recap.svg", svg)?;
+    fs::write(&cfg.output, svg)?;
 
-    println!("Wrote to {}", "./recap.svg");
+    println!("Wrote to {}", cfg.output);
 
     let elapsed = start.elapsed();
     println!("Total elapsed time: {:.?}", elapsed);
