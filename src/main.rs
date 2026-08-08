@@ -1,3 +1,4 @@
+use std::fs;
 use crate::github::fetch;
 use std::time::Instant;
 
@@ -18,13 +19,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let this_month = analyzer::filter_current_month(&commits);
     let stats = analyzer::calculate(&this_month);
 
-    for c in &commits {
-        println!("{} - {}", c.commit.author.date, c.commit.message);
-        println!("Total commits: {}", stats.total_commits);
-    }
+    let svg = output::generate_svg(&stats);
+    fs::write("recap.svg", svg)?;
+
+    println!("Wrote to {}", "./recap.svg");
 
     let elapsed = start.elapsed();
     println!("Total elapsed time: {:.?}", elapsed);
-    
+
     Ok(())
 }
